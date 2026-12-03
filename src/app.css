@@ -1,0 +1,116 @@
+@import 'tailwindcss';
+
+@theme {
+	/* Paleta Natural Luxury */
+	--color-forest: #263d32;
+	--color-forest-deep: #1b2c24;
+	--color-forest-soft: #324f41;
+	--color-sage: #758675;
+	--color-sage-light: #a5b2a4;
+	--color-ivory: #e9e5d9;
+	--color-ivory-light: #f3f0e7;
+	--color-ivory-dark: #dfd9c9;
+	--color-sand: #c8bdaa;
+	--color-sand-soft: #d7cebe;
+	--color-charcoal: #292b27;
+	--color-charcoal-muted: #52564e;
+
+	/* Tipografía editorial contemporánea */
+	--font-display: 'Manrope', ui-sans-serif, system-ui, -apple-system, sans-serif;
+	--font-sans: 'DM Sans', ui-sans-serif, system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+	html {
+		scroll-behavior: smooth;
+		background-color: var(--color-ivory);
+		color: var(--color-charcoal);
+		font-family: var(--font-sans);
+		overflow-x: clip;
+	}
+
+	body {
+		min-height: 100dvh;
+		overflow-x: clip;
+		background-color: var(--color-ivory);
+		color: var(--color-charcoal);
+		font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+	}
+
+	h1,
+	h2,
+	h3,
+	h4 {
+		font-family: var(--font-display);
+		letter-spacing: -0.025em;
+	}
+
+	::selection {
+		background-color: var(--color-forest);
+		color: var(--color-ivory);
+	}
+
+	:focus-visible {
+		outline: 2px solid var(--color-forest);
+		outline-offset: 3px;
+	}
+}
+
+/* Contenedor editorial amplio y adaptable al viewport */
+.site-container {
+	width: 100%;
+	max-width: 100rem; /* 1600px */
+	margin-inline: auto;
+	padding-inline: 1rem;
+}
+
+@media (min-width: 640px) {
+	.site-container {
+		padding-inline: 1.75rem;
+	}
+}
+
+@media (min-width: 1024px) {
+	.site-container {
+		padding-inline: 3rem;
+	}
+}
+
+@media (min-width: 1280px) {
+	.site-container {
+		padding-inline: 4rem;
+	}
+}
+
+/* Etiquetas editoriales */
+.eyebrow {
+	font-family: var(--font-sans);
+	font-size: 0.6875rem;
+	font-weight: 500;
+	letter-spacing: 0.16em;
+	text-transform: uppercase;
+	color: var(--color-sage);
+}
+
+.eyebrow-light {
+	font-family: var(--font-sans);
+	font-size: 0.6875rem;
+	font-weight: 500;
+	letter-spacing: 0.16em;
+	text-transform: uppercase;
+	color: var(--color-sage-light);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	html {
+		scroll-behavior: auto;
+	}
+
+	*,
+	*::before,
+	*::after {
+		animation-duration: 0.01ms !important;
+		animation-iteration-count: 1 !important;
+		transition-duration: 0.01ms !important;
+	}
+}
